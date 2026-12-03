@@ -5,44 +5,52 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RNeves Personal Cleaner</title>
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
-    <link rel="stylesheet" href="./CSS/style.php">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="./CSS/style.css">
 </head>
 <body>
+
     <div class="container">
-        <h1 class="text-center mt-3">Cardápio</h1>
+        <h1 class="text-center mt-3">RNeves Cursos | Personal Cleaner</h1>
+        
         <div class="row">
             <div class="col-md-4">
                 <ul class="list-group">
-                    <li class="list-group-item"><a href="?page=PaginaPrincipal">Pizza</a></li>
-                    <li class="list-group-item"><a href="?page=MinhaArea">Hambúrguer</a></li>
-                    <li class="list-group-item"><a href="?page=Cursos">Salada</a></li>
-                    <li class="list-group-item"><a href="?page=Configuracao">Salada</a></li>
+                    <li class="list-group-item"><a href="?page=PaginaPrin">Página Principal</a></li>
+                    <li class="list-group-item"><a href="?page=MinhaArea">Minha Área</a></li>
+                    <li class="list-group-item"><a href="?page=Cursos">Cursos</a></li>
+                    <li class="list-group-item"><a href="?page=Configuracao">Configuração</a></li>
                 </ul>
             </div>
             <div class="col-md-8">
                 <div class="card">
                     <div class="card-body">
                         <?php
+                            include './Paginas/PaginaPrin.php';
+                             include 'Configuracao.php';
+                              include 'Cursos.php';
+                              include 'MinhaArea.php';
+                               include 'PaginaPrin.php';
                         $page = isset($_GET['page'])?$_GET ['page']: 'PaginaPrin';
 
                         switch($page){
-                             case 'PaginaPrincipal':
-                                include 'PaginaPrin.php';
+                             case 'PaginaPrin':
+                               
                                 break;
                             case'MinhaArea':
-                                include 'MinhaArea.php';
+                                
                                 break;
 
                             case 'Cursos':
-                                include 'Cursos.php';
+                               
                                 break;
 
                             case 'Configuracao':
-                                include 'Configuracao.php';
+                               
                                 break;
 
                             default:
-                                include 'PaginaPrin.php';
+                                location:' ./Paginas/PaginaPrin.php';
                                 break;
                         }
                         ?>
@@ -50,6 +58,6 @@
                 </div>
             </div>
         </div>
-    </div>
+    </div>          
 </body>
 </html>
